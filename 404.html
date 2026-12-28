@@ -5,130 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found - CROWDS Screens</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <style>
-/* Styles and wall copied from index.html. GitHub Pages serves this page at
-   whatever address was missing, so it loads no other file. */
-/* Colours are the platform's own: admin/src/theme.js and the app icon's lila. */
+/* Styles and logo copied from index.html. GitHub Pages serves this page at
+   whatever address was missing, so it loads no other file: without the site's
+   fonts, the visitor's own stand in. */
+/* The admin's dark look. Values are copied from admin/src/index.css (--mc-*,
+   --landing-*) and the button recipes in admin/src/theme.js; keep them in step.
+   Dark is the only theme. Colour is a signal: magenta is the download, azul is
+   focus and information, amarillo is a warning, and the rest is neutral. */
 :root {
-  color-scheme: light dark;
-  --ink: #171b20;
+  color-scheme: dark;
+  --bg: #171b20;
+  --surface: #1e232a;
+  --text: #e6e8eb;
+  --muted: #a3a8af;
+  --border: rgba(230, 232, 235, 0.12);
+  --border-strong: rgba(230, 232, 235, 0.24);
+  --grid-line: rgba(230, 232, 235, 0.04);
   --magenta: #fe6abe;
-  --blue: #0c8ce9;
-  --green: #4edfb5;
-  --yellow: #ffec57;
-  --lila: #c597d8;
-
-  --page: #ffffff;
-  --text: var(--ink);
-  --quiet: #56606b;
-  --rule: #d5d9de;
-  --focus: #0b6fb8;
-  --edge: var(--ink);
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --gap: clamp(2.5rem, 7vw, 7rem);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #171b20;
-    --text: #e6e8eb;
-    --quiet: #a3a8af;
-    --rule: #3a424c;
-    --focus: #4aa9ee;
-    --edge: var(--magenta);
-  }
+  --azul: #0c8ce9;
+  --azul-bg: rgba(12, 140, 233, 0.14);
+  --amarillo: #ffec57;
+  --amarillo-bg: rgba(255, 236, 87, 0.12);
+  --outline: rgba(255, 255, 255, 0.34);
+  --outline-bg: rgba(23, 27, 32, 0.55);
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* The page's column: 72rem, centred, never closer to the edge than 1.25rem. */
+  --side: max(clamp(1.25rem, 4vw, 4rem), (100% - 72rem) / 2);
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--page);
+  min-height: 100vh;
+  background-color: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.55 "Inter", system-ui, sans-serif;
+  font: 400 1rem/1.55 "Inter", system-ui, sans-serif;
 }
-h1, h2, .button { font-family: "Geist", system-ui, sans-serif; font-weight: 700; }
+/* The admin's fixed hairline grid: one layer, never scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
 h1, h2, p, ol { margin: 0; }
+h1, h2, .button { font-family: var(--display); font-weight: 900; }
 [hidden] { display: none !important; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-/* The wall: what the app does with videos, done with the logo's letters. Wide
-   windows get its horizontal stack (each cell as wide as its content, no gaps),
-   narrow ones its 3 x 2 grid. */
-.wall {
-  display: grid;
-  grid-template-columns: 34.4fr 30.9fr 39.2fr 50.7fr 35fr 29.8fr;
-  background: #000;
-}
-.cell { background: var(--bg); padding-block: clamp(2rem, 4.2vw, 5rem); overflow: hidden; }
-.cell svg { display: block; width: 100%; height: auto; max-height: 25vh; overflow: visible; }
-.back { fill: var(--back); }
-.front { fill: var(--front); }
-.c { --bg: var(--yellow);  --back: var(--blue); --front: var(--magenta); }
-.r { --bg: #000;           --back: var(--blue); --front: var(--green); }
-.o { --bg: var(--lila);    --back: var(--ink);  --front: var(--yellow); }
-.w { --bg: var(--blue);    --back: var(--ink);  --front: var(--magenta); }
-.d { --bg: var(--green);   --back: var(--blue); --front: var(--ink); }
-.s { --bg: var(--magenta); --back: var(--ink);  --front: var(--yellow); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .cell { animation: start 0.01s calc(var(--n) * 110ms) backwards; }
-  .back { animation: separate 0.6s calc(var(--n) * 110ms + 120ms) cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
-  @keyframes start { from { visibility: hidden; } }
-  @keyframes separate { from { transform: translateX(-3.75px); } }
-}
-
+.intro { padding: clamp(2.5rem, 7vw, 5.5rem) var(--side) 0; }
+.logo { display: block; width: clamp(10rem, 22vw, 15rem); height: auto; }
 .name {
-  padding: clamp(1rem, 2vw, 1.75rem) var(--gutter) 0;
-  font-size: clamp(3.75rem, 11vw, 9rem);
-  line-height: 0.95;
-  letter-spacing: -0.055em;
-  text-indent: -0.05em;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(3.25rem, 10vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-indent: -0.04em;
 }
-.lead {
-  padding: 0.75rem var(--gutter) 0;
-  max-width: calc(36rem + 2 * var(--gutter));
-  font-size: 1.25rem;
-  line-height: 1.45;
-}
+.lead { margin-top: 1rem; max-width: 40rem; color: var(--muted); font-size: 1.1875rem; line-height: 1.5; text-wrap: balance; }
 
+/* The admin's solid button: square, tracked capitals, and a hover that swaps
+   the two colours. */
 .button {
   display: block;
   padding: 1rem 1.25rem;
-  border: 3px solid var(--edge);
+  border: 3px solid var(--bg);
   background: var(--magenta);
-  color: var(--ink);
-  font-size: 1.25rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  color: var(--bg);
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
   text-align: center;
   text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
+  text-transform: uppercase;
 }
-.button:hover { background: var(--ink); color: var(--magenta); }
-.name { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; }
-.button { display: inline-block; margin: 2rem var(--gutter) 4rem; }
-@media (max-width: 40rem) {
-  .wall { grid-template-columns: repeat(3, 1fr); }
-  .cell { padding-block: 1.75rem; }
-  .cell svg { height: 3.75rem; }
+.button:hover, .button:active { background: var(--bg); color: var(--magenta); }
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 }
+
+.name { font-size: clamp(2.25rem, 7vw, 4.5rem); text-indent: 0; }
+.button { display: inline-block; margin: 2rem 0 0 -3px; }
 </style>
 </head>
 <body>
 <main>
-  <div class="wall" aria-hidden="true">
-    <span class="cell c" style="--n:0"><svg viewBox="0 0 34.4 36.4" aria-hidden="true"><g transform="translate(1.9)"><path class="back" d="M19.728 35.72C8.256 35.72 1.872 27.944 1.872 18.392C1.872 8.12 8.784 0.679998 19.824 0.679998C26.64 0.679998 31.968 3.32 31.968 7.064C31.968 8.84 30.912 10.52 28.512 10.52C25.728 10.52 24.72 7.976 19.968 7.976C14.064 7.976 10.32 12.152 10.32 18.152C10.32 24.2 14.016 28.424 19.968 28.424C24.72 28.424 26.016 25.784 28.704 25.784C31.056 25.784 32.064 27.416 32.064 29.144C32.064 32.744 26.64 35.72 19.728 35.72Z"/></g><path class="front" d="M19.728 35.72C8.256 35.72 1.872 27.944 1.872 18.392C1.872 8.12 8.784 0.679998 19.824 0.679998C26.64 0.679998 31.968 3.32 31.968 7.064C31.968 8.84 30.912 10.52 28.512 10.52C25.728 10.52 24.72 7.976 19.968 7.976C14.064 7.976 10.32 12.152 10.32 18.152C10.32 24.2 14.016 28.424 19.968 28.424C24.72 28.424 26.016 25.784 28.704 25.784C31.056 25.784 32.064 27.416 32.064 29.144C32.064 32.744 26.64 35.72 19.728 35.72Z" transform="translate(-1.9)"/></svg></span>
-    <span class="cell r" style="--n:1"><svg viewBox="34.4 0 30.9 36.4" aria-hidden="true"><g transform="translate(1.9)"><path class="back" d="M40.7393 35.384C38.1472 35.384 36.7072 33.8 36.7072 30.968V5.816C36.7072 2.984 38.2912 1.4 41.1233 1.4H51.0113C58.5472 1.4 63.0593 5.336 63.0593 11.768C63.0593 16.712 60.2753 20.36 54.8993 21.32L60.8513 27.848C62.2913 29.432 62.7233 30.728 62.7233 31.88C62.7233 34.088 60.9473 35.336 59.1233 35.336C57.4432 35.336 56.0513 34.376 54.1793 32.072L44.7712 20.504V30.968C44.7712 33.8 43.3792 35.384 40.7393 35.384ZM44.7712 16.808H49.3793C52.9792 16.808 54.8033 15.128 54.8033 12.296C54.8033 9.56 53.1233 8.024 49.9553 8.024H44.7712V16.808Z"/></g><path class="front" d="M40.7393 35.384C38.1472 35.384 36.7072 33.8 36.7072 30.968V5.816C36.7072 2.984 38.2912 1.4 41.1233 1.4H51.0113C58.5472 1.4 63.0593 5.336 63.0593 11.768C63.0593 16.712 60.2753 20.36 54.8993 21.32L60.8513 27.848C62.2913 29.432 62.7233 30.728 62.7233 31.88C62.7233 34.088 60.9473 35.336 59.1233 35.336C57.4432 35.336 56.0513 34.376 54.1793 32.072L44.7712 20.504V30.968C44.7712 33.8 43.3792 35.384 40.7393 35.384ZM44.7712 16.808H49.3793C52.9792 16.808 54.8033 15.128 54.8033 12.296C54.8033 9.56 53.1233 8.024 49.9553 8.024H44.7712V16.808Z" transform="translate(-1.9)"/></svg></span>
-    <span class="cell o" style="--n:2"><svg viewBox="65.3 0 39.2 36.4" aria-hidden="true"><g transform="translate(1.9)"><path class="back" d="M85.0853 35.72C74.8612 35.72 67.6132 28.52 67.6132 18.248C67.6132 8.024 74.8612 0.679998 85.0853 0.679998C95.4053 0.679998 102.653 8.024 102.653 18.248C102.653 28.52 95.4053 35.72 85.0853 35.72ZM85.0853 28.088C90.7493 28.088 94.1572 24.104 94.1572 18.296C94.1572 12.488 90.7972 8.312 85.0853 8.312C79.4692 8.312 76.0612 12.488 76.0612 18.296C76.0612 24.104 79.5172 28.088 85.0853 28.088Z"/></g><path class="front" d="M85.0853 35.72C74.8612 35.72 67.6132 28.52 67.6132 18.248C67.6132 8.024 74.8612 0.679998 85.0853 0.679998C95.4053 0.679998 102.653 8.024 102.653 18.248C102.653 28.52 95.4053 35.72 85.0853 35.72ZM85.0853 28.088C90.7493 28.088 94.1572 24.104 94.1572 18.296C94.1572 12.488 90.7972 8.312 85.0853 8.312C79.4692 8.312 76.0612 12.488 76.0612 18.296C76.0612 24.104 79.5172 28.088 85.0853 28.088Z" transform="translate(-1.9)"/></svg></span>
-    <span class="cell w" style="--n:3"><svg viewBox="104.5 0 50.7 36.4" aria-hidden="true"><g transform="translate(1.9)"><path class="back" d="M118.2 35.192C115.368 35.192 113.832 33.944 112.872 30.392L107.112 8.792C106.488 6.44 106.392 5.384 106.392 4.904C106.392 1.928 108.456 1.016 110.28 1.016C112.584 1.016 113.832 2.264 114.552 5.528L118.92 24.968L123.576 6.248C124.488 2.552 125.976 1.064 129.096 1.064H129.24C132.36 1.064 133.848 2.552 134.76 6.248L139.464 24.968L144.072 5.48C144.84 2.264 146.184 1.016 148.488 1.016C150.888 1.016 152.232 2.504 152.232 4.856C152.232 5.336 152.184 6.392 151.512 8.744L145.416 30.392C144.408 33.944 142.872 35.192 140.088 35.192H139.608C136.632 35.192 135.048 33.944 134.088 30.392L129 11.24L124.104 30.344C123.192 33.848 121.608 35.192 118.632 35.192H118.2Z"/></g><path class="front" d="M118.2 35.192C115.368 35.192 113.832 33.944 112.872 30.392L107.112 8.792C106.488 6.44 106.392 5.384 106.392 4.904C106.392 1.928 108.456 1.016 110.28 1.016C112.584 1.016 113.832 2.264 114.552 5.528L118.92 24.968L123.576 6.248C124.488 2.552 125.976 1.064 129.096 1.064H129.24C132.36 1.064 133.848 2.552 134.76 6.248L139.464 24.968L144.072 5.48C144.84 2.264 146.184 1.016 148.488 1.016C150.888 1.016 152.232 2.504 152.232 4.856C152.232 5.336 152.184 6.392 151.512 8.744L145.416 30.392C144.408 33.944 142.872 35.192 140.088 35.192H139.608C136.632 35.192 135.048 33.944 134.088 30.392L129 11.24L124.104 30.344C123.192 33.848 121.608 35.192 118.632 35.192H118.2Z" transform="translate(-1.9)"/></svg></span>
-    <span class="cell d" style="--n:4"><svg viewBox="155.2 0 35 36.4" aria-hidden="true"><g transform="translate(1.9)"><path class="back" d="M162.61 35C159.778 35 158.194 33.416 158.194 30.584V5.816C158.194 2.984 159.778 1.4 162.61 1.4H171.538C182.53 1.4 188.194 8.12 188.194 17.912C188.194 27.8 182.29 35 170.914 35H162.61ZM170.818 27.8C176.77 27.8 179.698 23.864 179.698 18.056C179.698 12.248 176.962 8.6 171.106 8.6H166.258V27.8H170.818Z"/></g><path class="front" d="M162.61 35C159.778 35 158.194 33.416 158.194 30.584V5.816C158.194 2.984 159.778 1.4 162.61 1.4H171.538C182.53 1.4 188.194 8.12 188.194 17.912C188.194 27.8 182.29 35 170.914 35H162.61ZM170.818 27.8C176.77 27.8 179.698 23.864 179.698 18.056C179.698 12.248 176.962 8.6 171.106 8.6H166.258V27.8H170.818Z" transform="translate(-1.9)"/></svg></span>
-    <span class="cell s" style="--n:5"><svg viewBox="190.2 0 29.8 36.4" aria-hidden="true"><g transform="translate(1.9)"><path class="back" d="M204.955 35.72C197.947 35.72 192.139 32.936 192.139 29.048C192.139 27.272 193.243 25.736 195.451 25.736C198.619 25.736 199.531 28.712 204.667 28.712C207.739 28.712 209.179 27.56 209.179 25.352C209.179 23.768 208.363 22.76 205.147 21.704L201.211 20.408C195.355 18.488 192.955 15.416 192.955 10.856C192.955 4.616 197.515 0.679998 205.579 0.679998C212.059 0.679998 217.243 3.464 217.243 7.016C217.243 8.696 216.187 10.232 213.979 10.232C211.147 10.232 210.427 7.592 205.771 7.592C202.699 7.592 201.211 8.6 201.211 10.328C201.211 11.96 202.507 13.016 205.051 13.784L208.651 14.888C215.083 16.856 218.155 19.784 218.155 25.112C218.155 31.592 213.451 35.72 204.955 35.72Z"/></g><path class="front" d="M204.955 35.72C197.947 35.72 192.139 32.936 192.139 29.048C192.139 27.272 193.243 25.736 195.451 25.736C198.619 25.736 199.531 28.712 204.667 28.712C207.739 28.712 209.179 27.56 209.179 25.352C209.179 23.768 208.363 22.76 205.147 21.704L201.211 20.408C195.355 18.488 192.955 15.416 192.955 10.856C192.955 4.616 197.515 0.679998 205.579 0.679998C212.059 0.679998 217.243 3.464 217.243 7.016C217.243 8.696 216.187 10.232 213.979 10.232C211.147 10.232 210.427 7.592 205.771 7.592C202.699 7.592 201.211 8.6 201.211 10.328C201.211 11.96 202.507 13.016 205.051 13.784L208.651 14.888C215.083 16.856 218.155 19.784 218.155 25.112C218.155 31.592 213.451 35.72 204.955 35.72Z" transform="translate(-1.9)"/></svg></span>
-  </div>
+  <div class="intro">
+<svg class="logo" aria-hidden="true" viewBox="0 0 1935 314" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M197.4 304C101.8 304 48.6 239.2 48.6 159.6C48.6 74 106.2 12 198.2 12C255 12 299.4 34 299.4 65.2C299.4 80 290.6 94 270.6 94C247.4 94 239 72.8 199.4 72.8C150.2 72.8 119 107.6 119 157.6C119 208 149.8 243.2 199.4 243.2C239 243.2 249.8 221.2 272.2 221.2C291.8 221.2 300.2 234.8 300.2 249.2C300.2 279.2 255 304 197.4 304ZM380.494 301.2C358.894 301.2 346.894 288 346.894 264.4V54.8C346.894 31.2 360.094 18 383.694 18H466.094C528.894 18 566.494 50.8 566.494 104.4C566.494 145.6 543.294 176 498.494 184L548.094 238.4C560.094 251.6 563.694 262.4 563.694 272C563.694 290.4 548.894 300.8 533.694 300.8C519.694 300.8 508.094 292.8 492.494 273.6L414.094 177.2V264.4C414.094 288 402.494 301.2 380.494 301.2ZM414.094 146.4H452.494C482.494 146.4 497.694 132.4 497.694 108.8C497.694 86 483.694 73.2 457.294 73.2H414.094V146.4ZM758.044 304C672.844 304 612.444 244 612.444 158.4C612.444 73.2 672.844 12 758.044 12C844.044 12 904.444 73.2 904.444 158.4C904.444 244 844.044 304 758.044 304ZM758.044 240.4C805.244 240.4 833.644 207.2 833.644 158.8C833.644 110.4 805.644 75.6 758.044 75.6C711.244 75.6 682.844 110.4 682.844 158.8C682.844 207.2 711.644 240.4 758.044 240.4ZM1042 299.6C1018.4 299.6 1005.6 289.2 997.603 259.6L949.603 79.6C944.403 60 943.603 51.2 943.603 47.2C943.603 22.4 960.803 14.8 976.003 14.8C995.203 14.8 1005.6 25.2 1011.6 52.4L1048 214.4L1086.8 58.4C1094.4 27.6 1106.8 15.2 1132.8 15.2H1134C1160 15.2 1172.4 27.6 1180 58.4L1219.2 214.4L1257.6 52C1264 25.2 1275.2 14.8 1294.4 14.8C1314.4 14.8 1325.6 27.2 1325.6 46.8C1325.6 50.8 1325.2 59.6 1319.6 79.2L1268.8 259.6C1260.4 289.2 1247.6 299.6 1224.4 299.6H1220.4C1195.6 299.6 1182.4 289.2 1174.4 259.6L1132 100L1091.2 259.2C1083.6 288.4 1070.4 299.6 1045.6 299.6H1042ZM1420.08 298C1396.48 298 1383.28 284.8 1383.28 261.2V54.8C1383.28 31.2 1396.48 18 1420.08 18H1494.48C1586.08 18 1633.28 74 1633.28 155.6C1633.28 238 1584.08 298 1489.28 298H1420.08ZM1488.48 238C1538.08 238 1562.48 205.2 1562.48 156.8C1562.48 108.4 1539.68 78 1490.88 78H1450.48V238H1488.48ZM1780.96 304C1722.56 304 1674.16 280.8 1674.16 248.4C1674.16 233.6 1683.36 220.8 1701.76 220.8C1728.16 220.8 1735.76 245.6 1778.56 245.6C1804.16 245.6 1816.16 236 1816.16 217.6C1816.16 204.4 1809.36 196 1782.56 187.2L1749.76 176.4C1700.96 160.4 1680.96 134.8 1680.96 96.8C1680.96 44.8 1718.96 12 1786.16 12C1840.16 12 1883.36 35.2 1883.36 64.8C1883.36 78.8 1874.56 91.6 1856.16 91.6C1832.56 91.6 1826.56 69.6 1787.76 69.6C1762.16 69.6 1749.76 78 1749.76 92.4C1749.76 106 1760.56 114.8 1781.76 121.2L1811.76 130.4C1865.36 146.8 1890.96 171.2 1890.96 215.6C1890.96 269.6 1851.76 304 1780.96 304Z" fill="#0C8CE9"/>
+<path d="M164.4 303C68.8 303 15.6 238.2 15.6 158.6C15.6 73 73.2 11 165.2 11C222 11 266.4 33 266.4 64.2C266.4 79 257.6 93 237.6 93C214.4 93 206 71.8 166.4 71.8C117.2 71.8 86 106.6 86 156.6C86 207 116.8 242.2 166.4 242.2C206 242.2 216.8 220.2 239.2 220.2C258.8 220.2 267.2 233.8 267.2 248.2C267.2 278.2 222 303 164.4 303ZM347.494 300.2C325.894 300.2 313.894 287 313.894 263.4V53.8C313.894 30.2 327.094 17 350.694 17H433.094C495.894 17 533.494 49.8 533.494 103.4C533.494 144.6 510.294 175 465.494 183L515.094 237.4C527.094 250.6 530.694 261.4 530.694 271C530.694 289.4 515.894 299.8 500.694 299.8C486.694 299.8 475.094 291.8 459.494 272.6L381.094 176.2V263.4C381.094 287 369.494 300.2 347.494 300.2ZM381.094 145.4H419.494C449.494 145.4 464.694 131.4 464.694 107.8C464.694 85 450.694 72.2 424.294 72.2H381.094V145.4ZM725.044 303C639.844 303 579.444 243 579.444 157.4C579.444 72.2 639.844 11 725.044 11C811.044 11 871.444 72.2 871.444 157.4C871.444 243 811.044 303 725.044 303ZM725.044 239.4C772.244 239.4 800.644 206.2 800.644 157.8C800.644 109.4 772.644 74.6 725.044 74.6C678.244 74.6 649.844 109.4 649.844 157.8C649.844 206.2 678.644 239.4 725.044 239.4ZM1009 298.6C985.403 298.6 972.603 288.2 964.603 258.6L916.603 78.6C911.403 59 910.603 50.2 910.603 46.2C910.603 21.4 927.803 13.8 943.003 13.8C962.203 13.8 972.603 24.2 978.603 51.4L1015 213.4L1053.8 57.4C1061.4 26.6 1073.8 14.2 1099.8 14.2H1101C1127 14.2 1139.4 26.6 1147 57.4L1186.2 213.4L1224.6 51C1231 24.2 1242.2 13.8 1261.4 13.8C1281.4 13.8 1292.6 26.2 1292.6 45.8C1292.6 49.8 1292.2 58.6 1286.6 78.2L1235.8 258.6C1227.4 288.2 1214.6 298.6 1191.4 298.6H1187.4C1162.6 298.6 1149.4 288.2 1141.4 258.6L1099 99L1058.2 258.2C1050.6 287.4 1037.4 298.6 1012.6 298.6H1009ZM1387.08 297C1363.48 297 1350.28 283.8 1350.28 260.2V53.8C1350.28 30.2 1363.48 17 1387.08 17H1461.48C1553.08 17 1600.28 73 1600.28 154.6C1600.28 237 1551.08 297 1456.28 297H1387.08ZM1455.48 237C1505.08 237 1529.48 204.2 1529.48 155.8C1529.48 107.4 1506.68 77 1457.88 77H1417.48V237H1455.48ZM1747.96 303C1689.56 303 1641.16 279.8 1641.16 247.4C1641.16 232.6 1650.36 219.8 1668.76 219.8C1695.16 219.8 1702.76 244.6 1745.56 244.6C1771.16 244.6 1783.16 235 1783.16 216.6C1783.16 203.4 1776.36 195 1749.56 186.2L1716.76 175.4C1667.96 159.4 1647.96 133.8 1647.96 95.8C1647.96 43.8 1685.96 11 1753.16 11C1807.16 11 1850.36 34.2 1850.36 63.8C1850.36 77.8 1841.56 90.6 1823.16 90.6C1799.56 90.6 1793.56 68.6 1754.76 68.6C1729.16 68.6 1716.76 77 1716.76 91.4C1716.76 105 1727.56 113.8 1748.76 120.2L1778.76 129.4C1832.36 145.8 1857.96 170.2 1857.96 214.6C1857.96 268.6 1818.76 303 1747.96 303Z" fill="#FE6ABE"/>
+</svg>
   <h1 class="name" id="heading">Page not found</h1>
   <p class="lead" id="lead">Nothing is published at this address. The current versions are on the download page.</p>
   <a class="button" id="home" href="/">Go to the download page</a>
+  </div>
 </main>
 <script>
 // On github.io the site is one folder down; on its own domain it is the root.
