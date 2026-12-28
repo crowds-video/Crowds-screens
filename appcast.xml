@@ -3,6 +3,18 @@
     <channel>
         <title>Crowds_desktop</title>
         <item>
+            <title>0.0.25</title>
+            <pubDate>Mon, 28 Dec 2026 19:44:38 -0300</pubDate>
+            <sparkle:version>683</sparkle:version>
+            <sparkle:shortVersionString>0.0.25</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>11.5</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/crowds-video/Crowds-screens/releases/download/v0.0.25/CROWDS_Screens_0.0.25_build683.dmg" length="160709665" type="application/octet-stream" sparkle:edSignature="ca4uS6Z4V8cPMRgd/i/qw1S8a5goZQZmGUepVuD0RVE24E1YWTnoBIRC/EM9Qp4a3ldbo4jI7Z/HhlAHNbg+BQ==" sparkle:os="macos"/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/crowds-video/Crowds-screens/releases/download/v0.0.25/CROWDS_Screens683-681.delta" sparkle:deltaFrom="681" length="698442" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864832" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="fRrf/MfXaPk3M1OK9W/zJnPIG1vPCcpJPtC5CjnajN33xG0QxzrJUq6QDpuGeg+m3/oARkHOAqi3E+SAQ/nFAw==" sparkle:os="macos"/>
+            </sparkle:deltas>
+            <sparkle:releaseNotesLink>https://desktop.crowds.cl/release-notes/0.0.25_683_macos.html</sparkle:releaseNotesLink>
+        </item>
+        <item>
             <title>0.0.24</title>
             <pubDate>Mon, 14 Dec 2026 13:04:01 -0300</pubDate>
             <sparkle:version>681</sparkle:version>
