@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;padding:1em;color:#222}h2{margin-top:0}li{margin:.25em 0}code{color:#888}</style>
+</head><body>
+<h2>Crowds Desktop 0.0.17 <code>(432)</code></h2>
+<p>Changes since <code>v0.0.16-291</code>:</p>
+<ul>
+<li>version bump <code>c44acce</code></li>
+<li>build num and disabling no login <code>de9f694</code></li>
+<li>gitmodules update <code>15f84aa</code></li>
+<li>Document the rotation rule, the submodule traps and the debug define <code>e84bd5d</code></li>
+<li>Point ofxSurfingImGui at the rounded-toggle "##" fix <code>7443ea3</code></li>
+<li>Make the grid's composite the one thing every output draws <code>c5f58a9</code></li>
+<li>build num update <code>849a43c</code></li>
+<li>Re-encode a video whose recorded derivatives are gone from disk <code>9b3cfe9</code></li>
+<li>Fit the derivative to the master's display size, not its coded size <code>e2a0672</code></li>
+<li>update ofxSparkle <code>e4c92e7</code></li>
+<li>Stop announcing videosChanged when the selectable set has not changed <code>5fbff13</code></li>
+<li>Restore preemption of an already-played preload, guarded on it being loaded <code>1433451</code></li>
+<li>Decide loading by policy instead of evicting a loaded slot <code>325bc87</code></li>
+<li>Preempt a preloaded video at most once per frame <code>003d785</code></li>
+<li>disable CROWDS_NO_LOGIN <code>d53b242</code></li>
+<li>DEV option with no login gui required and gitignored login secrets <code>4df72e2</code></li>
+<li>Keep the derivative list in the video's local metadata <code>855e77c</code></li>
+<li>Cache the derivative listing instead of scanning the directory per video <code>2ccb5a6</code></li>
+<li>Document the Hap-only pipeline <code>0228665</code></li>
+<li>Encode videos that arrived before the grid published a cell <code>249274f</code></li>
+<li>Encode once on arrival; a grid change selects an existing derivative <code>0198444</code></li>
+<li>Remove bConverting, which tracked a stage that no longer exists <code>223f40d</code></li>
+<li>Make the original download the master and drop the h264 stage <code>41179ac</code></li>
+<li>Encode derivatives to a .part file and rename on success <code>448421f</code></li>
+<li>Add implementation plan for the Hap-only pipeline <code>87f85fe</code></li>
+<li>Spec: a grid change selects an existing derivative instead of re-encoding <code>aa15e3e</code></li>
+<li>Add design spec for the Hap-only video pipeline <code>ecab260</code></li>
+<li>Stop stranding videos on their .webm source, and close the seam between stacked cells <code>1b03842</code></li>
+<li>Lay stacked cells out from the master aspect, not the texture <code>b666809</code></li>
+<li>Add horizontal and vertical stacking modes to VideoGrid <code>67e1516</code></li>
+<li>Add design spec for VideoGrid stacking modes <code>bfe0f66</code></li>
+<li>Play grid cells from Hap derivatives instead of h264 <code>d1c09c2</code></li>
+<li>Add ofxHapPlayer submodule from crowds-video fork <code>eb15395</code></li>
+<li>Document VideoGrid and grid-sized encoding in CLAUDE.md <code>989c55c</code></li>
+<li>Add VideoGrid: N players from one queue, cell-sized re-encoding <code>e811cae</code></li>
+<li>Add design spec for VideoGrid multi-player playback <code>b6533ff</code></li>
+<li>signing embeded dylibs <code>1180eb6</code></li>
+</ul>
+</body></html>

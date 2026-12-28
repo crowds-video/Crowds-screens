@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;padding:1em;color:#222}h2{margin-top:0}li{margin:.25em 0}code{color:#888}</style>
+</head><body>
+<h2>Crowds Desktop 0.0.18 <code>(588)</code></h2>
+<p>Changes since <code>v0.0.17-432</code>:</p>
+<ul>
+<li>xcode project update <code>ec08214</code></li>
+<li>Highlight the checkmark of clickable parameter checkboxes <code>650f099</code></li>
+<li>Document why NDI has no network interface option <code>c8547d2</code></li>
+<li>Add auto login, reopening the last listened event <code>6006f6d</code></li>
+<li>bumped ofxNDI <code>4a1a73d</code></li>
+<li>Choose the network interface the node bridge connects through <code>5a6c3a1</code></li>
+<li>loging only when debugging players <code>4625a0c</code></li>
+<li>not rendering video grid when login or event selection modals are open <code>4555bec</code></li>
+<li>Handle videoActiveChanged in update(), for the cells holding that video <code>fdf20e6</code></li>
+<li>End a video the moment it stops being allowed to play, and never loop one <code>97516e4</code></li>
+<li>updated ofxHapPlayer submodule <code>aea74c4</code></li>
+<li>changed individual ofEventListener listeners for the queue into a single ofEventListeners for all the queue listeners <code>af302c8</code></li>
+<li>video player debug overlay activated using preprocessor directive  CROWDS_DRAW_PLAYER_DEBUG. <code>fc76d0c</code></li>
+<li>added mayPlay() : Whether this video is ALLOWED to play — moderated, accepted and active — with no regard for whether its file is ready. The half of canPlay() that a player already playing cares about: hasPlayableFile() goes false while a missing derivative is repaired, and cutting a video off for that would be wrong. <code>650e2d2</code></li>
+<li>Emmiting videoActiveChanged event when a video's active state changes. <code>053fa41</code></li>
+<li>setToTrimStart takes into account trimStart = 0 <code>4989270</code></li>
+<li>loop an active video once done if there is nothing preloaded instead of letting it unload and load back again which yielded a few frames with nothing to draw. <code>3f1eef9</code></li>
+<li>Force loading the preloaded texture to the gpu before drawing to avoid it from loading after the swap when it needs to be drawn <code>0cd341e</code></li>
+<li>Note the two reverted openFrameworks swaps in CLAUDE.md <code>fe04569</code></li>
+<li>reverted how the QR code pixels were set as the upscaling method ended up with some corrupted pixels. <code>b427cac</code></li>
+<li>Revert "Draw parameter widgets with the ImGui addons' helpers" <code>1b34929</code></li>
+<li>Document the prefer-openFrameworks rule in CLAUDE.md <code>91b01a7</code></li>
+<li>Share one NSOpenPanel setup between the macOS async pickers <code>94d1b36</code></li>
+<li>Use ofThreadChannel for Windows dialog results <code>13f935f</code></li>
+<li>Read NDI sender state from ofxNDIsender <code>190c5fd</code></li>
+<li>Use ofPixels::resize and ofRectangle for the QR code <code>674ea80</code></li>
+<li>Rotate videos in place with OF_RECTMODE_CENTER <code>a0be180</code></li>
+<li>Use ofTrim and ofFilePath::join for app paths <code>7905bdf</code></li>
+<li>Draw parameter widgets with the ImGui addons' helpers <code>a279525</code></li>
+<li>Send OSC messages with ofxOscSender::send <code>edcd3db</code></li>
+<li>Share one executable resolver between node and ffmpeg <code>4e47cd5</code></li>
+<li>Use openFrameworks helpers in the queue and converter <code>2c3e3c4</code></li>
+<li>Remove the commented-out JSON serializer from Utils.h <code>2ff78bd</code></li>
+<li>Drop the unused draw() from the video players <code>6d76e30</code></li>
+<li>Remove the unused ofxVideoPlayer copy <code>a11d3fa</code></li>
+<li>Fix AppSupportPath.mm include order <code>9b7f518</code></li>
+<li>Bump ofxSpout: PG-compatible addon_config, drop ofxSpoutLib <code>bab1428</code></li>
+<li>Port the desktop app to Windows <code>2e4f0d2</code></li>
+<li>ifdef disable appnap for macos only <code>53b0741</code></li>
+<li>adding winsparkle <code>5db68a4</code></li>
+<li>node process fix for windows undefined type <code>94804d0</code></li>
+<li>gitignore update win <code>3e56ab2</code></li>
+<li>updated generate test videos to allow creations of videos with counter and incremental value <code>1127136</code></li>
+</ul>
+</body></html>

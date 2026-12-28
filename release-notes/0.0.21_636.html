@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;padding:1em;color:#222}h2{margin-top:0}li{margin:.25em 0}code{color:#888}</style>
+</head><body>
+<h2>Crowds Desktop 0.0.21 <code>(636)</code></h2>
+<p>Changes since <code>v0.0.20-610</code>:</p>
+<ul>
+<li>Measure the JSON loaders instead of guessing at them <code>547a05e</code></li>
+<li>Say that this app has tests, because it now has two suites <code>95eb3ed</code></li>
+<li>Stop asserting a counter on the path it is never incremented on <code>7709812</code></li>
+<li>Name tests for what they check, and write the gaps down <code>34b77ec</code></li>
+<li>Queue only the tests a filter names, and refuse a filter that names none <code>1242cd5</code></li>
+<li>Restore the windows walk from a destructor, so no failure can skip it <code>5156403</code></li>
+<li>Check the define that varies, not a size that does not <code>e1f20b7</code></li>
+<li>Put back the proof that the parameter moved before Load State <code>870bfff</code></li>
+<li>Assert the fixture restore finished, as one count <code>928cdd1</code></li>
+<li>Make the UI gate's outcome survive to the end of the release log <code>cbe4c41</code></li>
+<li>Say why the project-id parse and the set -e reliance are safe as written <code>4dbb6fc</code></li>
+<li>Order the area declarations the way they are registered <code>9150c01</code></li>
+<li>Restore before asserting in the state test too, and drop two tautologies <code>5cd45ac</code></li>
+<li>Fix the gap test's listener leak, and delete what cannot fail <code>67f171a</code></li>
+<li>Gate a release on the UI suite when there is an emulator <code>1c02ac5</code></li>
+<li>Test the saved-state round trip through the menu bar <code>8a2e17b</code></li>
+<li>Test the playback gap and moderation revocation <code>574c9f7</code></li>
+<li>Un-accept a fixture video the way an admin would <code>1a1cf16</code></li>
+<li>Never rm -rf a clip cache this script did not create <code>e865e75</code></li>
+<li>Derive the stacks' size from the content instead of hoping it wraps <code>bc88464</code></li>
+<li>Say that cellRects() is consumed, because it now is <code>b56442d</code></li>
+<li>Put the stacks' cross axis, the sort keys and the fixture size under test <code>d5bee2d</code></li>
+<li>Test the queue table, the three layouts and cell uniqueness <code>2a6de68</code></li>
+<li>Move the shared UI-test helpers into ui_Helpers.h <code>08c5f94</code></li>
+<li>Close the three gaps review round 1 found in the windows tests <code>6a4dde8</code></li>
+<li>Raise the UI-suite floor to the eight tests now registered <code>d90b295</code></li>
+<li>Test the three docked windows and every parameter they draw <code>0e75283</code></li>
+<li>Build the project on a machine that is not mine <code>b919d82</code></li>
+<li>Report the expected timeout failure as XFAIL instead of rewriting its status <code>3dc7145</code></li>
+<li>Test yieldUntil's failure path for real, bound the run, make --ui cold <code>303b1b9</code></li>
+<li>Add yieldUntil and the app-flow UI tests <code>ae359ea</code></li>
+<li>Give the UI suite its own persisted files, count its assertions, widen the ABI check <code>17f25cf</code></li>
+<li>Run the UI test engine from ofApp, and refuse to run without an emulator <code>6b29f27</code></li>
+<li>Fix review findings on the imgui_test_engine vendoring <code>fb93107</code></li>
+<li>Vendor imgui_test_engine behind CROWDS_UI_TESTS <code>2f6919c</code></li>
+<li>Add the tier 2 UI suite plan <code>94010fc</code></li>
+<li>Refuse corrupt JSON instead of reporting success, and stop crashing on it <code>e0d2493</code></li>
+<li>Answer the whole-branch review: unwiden, unclaim, ungate <code>6a517f5</code></li>
+<li>Don't let a known bug show as a failed assertion in a green suite <code>1c42667</code></li>
+<li>Stop the test fixture from writing into the .app bundle <code>24631d4</code></li>
+<li>Test VideoMeta's JSON surface <code>8dee459</code></li>
+<li>Make the QR geometry tests catch a padding swap <code>3d41eba</code></li>
+<li>Test the QR card geometry and the grid's pure getters <code>63d7ff8</code></li>
+<li>Make the selection tests discriminate <code>e3fcaf4</code></li>
+<li>Test the selection algorithm and the playback policy <code>d13b07a</code></li>
+<li>Correct three sort expectations and cover a descending tie <code>41bad48</code></li>
+<li>Fix undefined behaviour in VideoQueue's descending sort <code>420bc21</code></li>
+<li>Test the queue filter, the list getters and the sort methods <code>5f49989</code></li>
+<li>Widen three members for test reach <code>dcf57e4</code></li>
+<li>Add implementation plan for the queue and policy tests (tier 1b) <code>ecdfee2</code></li>
+<li>Don't let PlistBuddy's notice leak into VERSION and BUILD <code>ec3a4a4</code></li>
+<li>Vendor doctest's licence text <code>5deaefb</code></li>
+<li>Assert the half of each property that can actually regress <code>5dba126</code></li>
+<li>Keep the unit-test gate out of --dry-run <code>1d63c47</code></li>
+<li>Make the test runner restore the build number and fail loudly <code>b95d553</code></li>
+<li>Gate releases on the unit suite <code>4895a5d</code></li>
+<li>Plan: point Task 5's gate at main(), not at function definitions <code>f7486b4</code></li>
+<li>Clear derivatives in LocalVideoMeta::reset() <code>a5577ac</code></li>
+<li>Test the VideoMeta playability predicates <code>11b85f4</code></li>
+<li>Cover the _c marker check in hasDerivativeSuffix's rejection test <code>56a5df6</code></li>
+<li>Test the time helpers and the derivative-path format <code>f5bb954</code></li>
+<li>Test the rotation and fit math <code>ef98527</code></li>
+<li>Fix run-tests.sh's stale-binary false green <code>3a78228</code></li>
+<li>Add a unit-test build path <code>38e0104</code></li>
+<li>Plan: fix a split code block in Task 3 <code>d2a5d6a</code></li>
+<li>Add implementation plan for the logic suite (tier 1a) <code>c728fcc</code></li>
+<li>Document the pbxproj change's real effect, the cross-repo flag and additive seeding <code>9e6af81</code></li>
+<li>Refuse to launch a build the emulator define never reached, and tighten the checks <code>a91f872</code></li>
+<li>Keep a test build's Videos Dir override out of settings.json <code>d730224</code></li>
+<li>Make the auto-login path actually serve the emulator build <code>85cfc8f</code></li>
+<li>Fix the firestore.rules preflight and round out the emulator harness docs <code>a1d90dd</code></li>
+<li>Add scripts/run-emulator-app.sh and document the emulator harness <code>0e07626</code></li>
+<li>Fix seed-emulator verification event id and bound the port preflight timeout <code>e3e2ef6</code></li>
+<li>Add scripts/seed-emulator.sh <code>87c1cf8</code></li>
+<li>Plan: Task 5 must not restart or stop the shared emulator <code>93fedde</code></li>
+<li>Auto-login against the emulator, reusing the CROWDS_NO_LOGIN path <code>68c1de3</code></li>
+<li>Plan: list src/ofApp.cpp in Task 3's files <code>1ad168e</code></li>
+<li>Add CROWDS_EMULATOR and pass --emulator to the node bridge <code>a0cfd78</code></li>
+<li>Spec/plan: the xcconfig define never reached the compiler <code>028746d</code></li>
+<li>Commit the production-unchanged check into check-emulator-bridge.mjs <code>24e4a76</code></li>
+<li>Point the node bridge at the Firebase emulator on request <code>e054e8d</code></li>
+<li>Plan: fix Task 3 step ordering and note Task 1's cross-repo diff <code>66f0c04</code></li>
+<li>Add implementation plan for the emulator harness (tier 0) <code>1fdfa64</code></li>
+<li>Revise testing spec: add the emulator harness as tier 0 <code>710407b</code></li>
+<li>version bump <code>8912bf5</code></li>
+<li>Add design spec for automated testing <code>48ce084</code></li>
+<li>Filter the event picker by event type <code>446ad78</code></li>
+<li>Fix the settings autosave never firing <code>8b0a6b5</code></li>
+<li>Document the remote sync <code>5930d95</code></li>
+<li>Fix the settings autosave never firing <code>bf8e8e5</code></li>
+<li>Sync eventParams_ with the bridge through ofxOscParameterSync <code>8274c2b</code></li>
+<li>Node bridge: mirror the desktop's event settings to Firestore <code>81b376e</code></li>
+<li>Make the queue filter ofParameters in eventParams_ <code>f0343f1</code></li>
+<li>Drop the queue filter pruning from setEventChallenges <code>5d24440</code></li>
+<li>Save, Save As and Load State in the event's folder <code>64a51d1</code></li>
+<li>Keep each event's settings in its own folder <code>6c5b871</code></li>
+<li>Split settings into general and event groups <code>aeb8cf9</code></li>
+<li>Persist the queue filter from VideoQueue itself <code>3df40ec</code></li>
+<li>Correct resolveFilePath: Firebase videos are .webm or .mp4 <code>3d2eb09</code></li>
+<li>Add named saved states: File > Save State / Load State <code>0ffd4da</code></li>
+<li>Keep the ImGui layout files in Application Support <code>243a4b1</code></li>
+<li>Remember the queue filter per event <code>06f0017</code></li>
+<li>Save settings shortly after every change <code>efef3b9</code></li>
+<li>Keep rotation and force-vertical of disk videos <code>654171f</code></li>
+<li>Restore disk-imported videos when an event is opened <code>61fa6c5</code></li>
+</ul>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;padding:1em;color:#222}h2{margin-top:0}li{margin:.25em 0}code{color:#888}</style>
+</head><body>
+<h2>CROWDS Screens 0.0.23 <code>(674)</code></h2>
+<p>Changes since <code>v0.0.22-637</code>:</p>
+<ul>
+<li>Seed: refuse an emulator older than firebase-tools 15.25.0 <code>d5dc977</code></li>
+<li>Tests: a sort column with one value warns instead of failing <code>efbf33b</code></li>
+<li>Tests: run the revoke test's emulator write on the bundled node <code>71af354</code></li>
+<li>Fullscreen output: with no display, open nothing and stay on <code>f72f576</code></li>
+<li>Tests: the link escape is POSIX-only; publish without a shell <code>e998c6f</code></li>
+<li>VS project: list the headers the disk-space work added <code>803e3ef</code></li>
+<li>Test forgetWindow's fullscreen-teardown guard; measure both fixes and close() <code>8513ef2</code></li>
+<li>visual studio project update and small fix so readme file does not bother <code>8809efe</code></li>
+<li>Autoplay back on restarts a cell whose video ended while it was off <code>a873b00</code></li>
+<li>Tests: close the log before deleting it; revoke test always restores <code>94d5fd9</code></li>
+<li>Build and drive the UI suite on Windows <code>bd7d910</code></li>
+<li>Overlays window: table no longer moves when the selection changes <code>fc3331f</code></li>
+<li>Pin the design's threshold defaults in a test; crash write-up names its reports <code>ab9009e</code></li>
+<li>CLAUDE.md: the NaN crash as fixed, current test counts; durable crash write-up <code>85c7088</code></li>
+<li>Final review fixes: one set of threshold defaults, quit after a delete asks again <code>b3e1299</code></li>
+<li>Fullscreen output: leave native fullscreen before closing the window <code>70cd8e1</code></li>
+<li>Viewport camera bound to the app window, not ofEvents() <code>d99fa42</code></li>
+<li>Fullscreen output: detach GLFW's content view before the window closes <code>27cf8fe</code></li>
+<li>run-tests.sh: opt-in Address Sanitizer build (CROWDS_ASAN=1) <code>6b3fc5b</code></li>
+<li>Storage tests, fix round 1: open-event row, delete-and-quit, fake free space for the whole run <code>a1392a8</code></li>
+<li>Queue filter: a date range's end includes the whole of its last second <code>7e00ccf</code></li>
+<li>CLAUDE.md: disk space guard, ended-event cleanup, known NaN crash <code>8c28696</code></li>
+<li>Storage UI tests: disk levels, ended events and real deletes <code>52ce931</code></li>
+<li>Task 5 review: quit modal in every state, login prompt at auto-login, fixes <code>936d162</code></li>
+<li>GUI: disk status, Settings > Storage, ended/login/quit modals <code>e6ea6a2</code></li>
+<li>Task 4 review: explicit consent to close the event, prompts that close <code>77c8d86</code></li>
+<li>ofApp wiring: disk gates, ended events, leave-drain-delete, quit <code>6d7d30c</code></li>
+<li>Correct the submodule notes in CLAUDE.md <code>9d8785b</code></li>
+<li>Converter: disk-full detection, a 2 KB error tail, cancelEncodes tested <code>7f006ef</code></li>
+<li>Converter cancel/idle and the queue's encode gate <code>8618a5f</code></li>
+<li>Bridge: a bad videoUrl or document never stops the batch; review fixes <code>b58e475</code></li>
+<li>Bridge: reception end, non-fatal writes, download pause, stop ack <code>cbc273e</code></li>
+<li>EventStorage.h: compare folders by identity, not spelling <code>74695d0</code></li>
+<li>EventStorage.h: one resolved path, listing errors reported <code>f99ad19</code></li>
+<li>EventStorage.h: event folder rules, disk levels and the one delete <code>1e5337c</code></li>
+<li>Plan: disk space guard and ended-event file cleanup <code>bfae804</code></li>
+<li>Design: free-space thresholds are general settings <code>2b3635b</code></li>
+<li>Design: disk space guard and ended-event file cleanup <code>4575af1</code></li>
+<li>UI overlay table with fixed initial widths <code>d394566</code></li>
+<li>Log file on disk; Firestore listeners and downloads that recover <code>e31ddd0</code></li>
+<li>Queue: Main and Reels tabs; Playback follows the tab <code>c78c4df</code></li>
+<li>Overlays: a table edited in place, media sizes its overlay, titles <code>d106615</code></li>
+<li>app rename in xcode schemes. <code>800646a</code></li>
+<li>Reels review fixes: once and in full, no black cell, blackout, GUI deferral <code>2599582</code></li>
+<li>Reels: mirrored, queued, and played once in their own grid or a cell <code>ff82a93</code></li>
+<li>Review fixes: overlays stay in eventParams_, legacy states, blackout leaks <code>c812c89</code></li>
+<li>Output placement: draw modes, drawRectangle, Auto size <code>26d3a4a</code></li>
+<li>Text and video overlays; the call-to-action banner becomes a TextOverlay <code>fe96fc4</code></li>
+<li>Overlays belong to the grid: QR and image overlays in the composite <code>e218a92</code></li>
+<li>Viewport: an ortho ofEasyCam over the composite, in grid pixels <code>97d47c3</code></li>
+<li>InteractiveRect: a movable, resizable ofRectangle, and snapRect <code>b32d5d0</code></li>
+<li>Max duration, Re-optimize, event in the menu bar, Blackout, async folder pickers <code>ead8010</code></li>
+<li>UI tests: click each output's tab before its widgets; cover the call to action <code>680e221</code></li>
+<li>Plan: carry the ortho camera reference inline <code>cb0feee</code></li>
+<li>Plan: overlays in the grid, placed outputs, reels <code>a6be597</code></li>
+<li>Output tabs: the viewport shows the selected output's own frame <code>544f284</code></li>
+<li>Rename the app to CROWDS Screens <code>d69610b</code></li>
+<li>Remote-control end-to-end test, and two desktop-sync fixes it found <code>fd1b094</code></li>
+<li>qr padding range <code>447d568</code></li>
+<li>Call-to-action banner and in-app preview of the fullscreen output <code>b35c427</code></li>
+<li>Drive the NDI Send Mode combo in the UI parameter walk <code>98f5bdb</code></li>
+</ul>
+</body></html>

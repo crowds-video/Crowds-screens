@@ -1,0 +1,41 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Crowds_desktop</title>
+        <item>
+            <title>0.0.24</title>
+            <pubDate>Mon, 14 Dec 2026 13:04:01 -0300</pubDate>
+            <sparkle:version>681</sparkle:version>
+            <sparkle:shortVersionString>0.0.24</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>11.5</sparkle:minimumSystemVersion>
+            <enclosure url="https://desktop.crowds.cl/CROWDS_Screens_0.0.24_build681.dmg" length="160940480" type="application/octet-stream" sparkle:edSignature="QFEBrPacqNNmnR1STCoKEaLMTEaOyJQlhljYmwH+lvo/YrZ3HkP9CTlu8HQ9TeMS8KSxxNvht0RC4gHFU06IDw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://desktop.crowds.cl/CROWDS%20Screens681-636.delta" sparkle:deltaFrom="636" length="4781614" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864832" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="TysXAN151rr1r+3gdVpTo+3Uc4zaafD8IPb6d5ii2nJOCxZVYOHA6sqrQSKXHPyKG910oqzm3K92gMp9xiKsAw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
+            <title>0.0.23</title>
+            <pubDate>Thu, 26 Nov 2026 14:44:28 -0300</pubDate>
+            <sparkle:version>674</sparkle:version>
+            <sparkle:shortVersionString>0.0.23</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>11.5</sparkle:minimumSystemVersion>
+            <enclosure url="https://desktop.crowds.cl/CROWDS_Screens_0.0.23_build674.dmg" length="160591838" type="application/octet-stream" sparkle:edSignature="jPYv0z32PIIJ+JOOGdsfpHtQYBbUGg2Mv0fhMWsqHyidZXFPA8AiDVAjUSy2g+5/pYhgLizB506sS4xmpEV4BA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://desktop.crowds.cl/CROWDS%20Screens674-637.delta" sparkle:deltaFrom="637" length="4540090" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864832" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="+oqUmQ+WM+AydY0Awla2WCU0iQa2i9jV5y8anXpgD9S0Uo7XPyCVNhp6H8dEyFvKfUaYng4k2BAiBexRlAw9Aw=="/>
+                <enclosure url="https://desktop.crowds.cl/CROWDS%20Screens674-610.delta" sparkle:deltaFrom="610" length="4552490" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864832" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="dfCsNfKg1utZdCcEqHO8XrSv7P53sQl0GqRmH4+CArGW5orE2J34B5LeoI21xWFIkAADRkbPfOexaTWyuGzDCA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
+            <title>0.0.22</title>
+            <pubDate>Wed, 11 Nov 2026 19:23:37 -0300</pubDate>
+            <sparkle:version>637</sparkle:version>
+            <sparkle:shortVersionString>0.0.22</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>11.5</sparkle:minimumSystemVersion>
+            <enclosure url="https://desktop.crowds.cl/Crowds_desktop_0.0.22_build637.dmg" length="160009787" type="application/octet-stream" sparkle:edSignature="qEtuDMIiQ09OFIhlkH/r5clEbsmkGbTPUjgPdIpG+tYftIVtGO2mzP7D5uAT4tZf6ZP36vjkQhTCU+m253/MDg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://desktop.crowds.cl/Crowds_desktop637-610.delta" sparkle:deltaFrom="610" length="703970" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864832" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="eZBoR0kSxUy9v7B7CXR8AA1eN2sSJ5bvJifwwgsvpiBk4l5EvXeaJS2YkXWWhXGhnfh8K8dgzuv3R7ZQeCMzCg=="/>
+                <enclosure url="https://desktop.crowds.cl/Crowds_desktop637-601.delta" sparkle:deltaFrom="601" length="703054" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864832" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="cuvrogp/05T+zxV6Y2nvW+Lz1BwnBZrMTyrpeSPlTDRG53FuP+yjUAewe/QWdgYl8BaCCh6w2yD0H9xduUW/CQ=="/>
+            </sparkle:deltas>
+        </item>
+    </channel>
+</rss>
