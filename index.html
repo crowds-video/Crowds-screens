@@ -89,6 +89,7 @@ a:hover { text-decoration-thickness: 2px; }
   text-indent: -0.04em;
 }
 .lead { margin-top: 1rem; max-width: 40rem; color: var(--muted); font-size: 1.1875rem; line-height: 1.5; text-wrap: balance; }
+.docs { margin-top: 0.75rem; font-size: 1.0625rem; }
 
 /* The admin's solid button: square, tracked capitals, and a hover that swaps
    the two colours. */
@@ -163,6 +164,7 @@ footer a { color: var(--text); }
     <img class="logo" src="images/crowds-logo.svg" width="1935" height="314" alt="">
     <h1 class="name" aria-label="CROWDS Screens">Screens</h1>
     <p class="lead" data-t="lead">Plays your event's videos on its screens, as guests send them in.</p>
+    <p class="docs"><a id="docs" href="https://docs.crowds.cl/en/screens" data-t="docs">Read the documentation</a></p>
   </div>
 
   <div class="platforms">
@@ -221,6 +223,7 @@ const ES = {
   requiresMac: 'Requiere macOS 11.5 o posterior.',
   requiresWin: 'Requiere Windows 10 u 11 de 64 bits.',
   notes: 'Novedades de esta versión',
+  docs: 'Lee la documentación',
   mac1: 'Abre el DMG y arrastra CROWDS Screens a Aplicaciones.',
   mac2: 'Ábrela desde ahí. La app está firmada y notarizada por Apple.',
   win1: 'Ejecuta el instalador. Todavía no tiene firma digital, así que Windows muestra «Windows protegió su PC».',
@@ -247,6 +250,7 @@ const locale = spanish ? navigator.language : 'en-GB';
 if (spanish) {
   document.documentElement.lang = 'es';
   document.title = ES.title;
+  document.getElementById('docs').href = 'https://docs.crowds.cl/es/screens';
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = ES[el.dataset.t];
 }
 
